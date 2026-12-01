@@ -103,7 +103,7 @@ export async function uploadArticleCover(id, file) {
   formData.append("image", file);
 
   const response = await fetch(
-    `${BASE_URL}/articles/${encodeURIComponent(id)}/cover`,
+    `${BASE_URL}articles/${encodeURIComponent(id)}/cover`,
     { method: "POST", body: formData },
   );
   const data = await response.json().catch(() => null);
