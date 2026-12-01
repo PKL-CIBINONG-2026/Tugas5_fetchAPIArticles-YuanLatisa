@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Baca Artikel — EastBay Journal</title>
+    <script
+      type="module"
+      src="https://pkl-cibinong-2026.github.io/mock-api/client.js"
+    ></script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="navbar-brand">
+          <h1><a href="./index.html" class="brand-link">EastBay Journal</a></h1>
+          <span>Catatan, Esai &amp; Eksplorasi Kode</span>
+        </div>
+
+        <div class="navbar-actions">
+          <button type="button" id="btn-theme" class="btn-secondary">
+            Dark Mode
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container reader-page-container">
+      <div id="alert-box" class="alert-box hidden" role="alert">
+        <span id="alert-message">Pesan error atau sukses muncul di sini</span>
+        <button type="button" id="btn-close-alert" aria-label="Tutup">
+          &times;
+        </button>
+      </div>
+
+      <article id="reader-body" class="reader-page-card">
+        <div class="loading-state">
+          <p class="empty-state">Memuat naskah artikel...</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>EastBay Journal</span>
+        <span>Catatan, Esai &amp; Eksplorasi Kode &bull; 2026</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./article.js"></script>
+  </body>
+</html>
