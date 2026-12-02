@@ -476,7 +476,25 @@ inputContent.addEventListener("input", () => {
   setFieldError(contentErrorEl, "");
 });
 
-inputCover?.addEventListener("change", (event) => {
+function checkImage(file) {
+ return new Promise((resolve) => {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    resolve(true);
+  };
+
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    resolve(false);
+  };
+  img.src = url;
+ });
+}
+
+inputCover?.addEventListener("change", async (event) => {
   setFieldError(coverErrorEl, "");
   const file = event.target.files?.[0];
   if (!file) return;
@@ -495,6 +513,14 @@ inputCover?.addEventListener("change", (event) => {
     inputCover.value = "";
     return;
   }
+
+  const validImage = await checkImage(file);
+  if(!validImage) {
+    setFieldError(coverErrorEl, "File bukan image.");
+      inputCover.value ="";
+      return;
+  }
+
 
   pendingCoverFile = file;
   coverAkanDihapus = false;
